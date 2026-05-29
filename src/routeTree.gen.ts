@@ -10,11 +10,17 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as StateStateNursesRouteImport } from './routes/state.$state.nurses'
 import { Route as StateStateManagersRouteImport } from './routes/state.$state.managers'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StateStateNursesRoute = StateStateNursesRouteImport.update({
+  id: '/state/$state/nurses',
+  path: '/state/$state/nurses',
   getParentRoute: () => rootRouteImport,
 } as any)
 const StateStateManagersRoute = StateStateManagersRouteImport.update({
@@ -26,27 +32,31 @@ const StateStateManagersRoute = StateStateManagersRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/state/$state/managers': typeof StateStateManagersRoute
+  '/state/$state/nurses': typeof StateStateNursesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/state/$state/managers': typeof StateStateManagersRoute
+  '/state/$state/nurses': typeof StateStateNursesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/state/$state/managers': typeof StateStateManagersRoute
+  '/state/$state/nurses': typeof StateStateNursesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/state/$state/managers'
+  fullPaths: '/' | '/state/$state/managers' | '/state/$state/nurses'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/state/$state/managers'
-  id: '__root__' | '/' | '/state/$state/managers'
+  to: '/' | '/state/$state/managers' | '/state/$state/nurses'
+  id: '__root__' | '/' | '/state/$state/managers' | '/state/$state/nurses'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   StateStateManagersRoute: typeof StateStateManagersRoute
+  StateStateNursesRoute: typeof StateStateNursesRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -56,6 +66,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/$state/nurses': {
+      id: '/state/$state/nurses'
+      path: '/state/$state/nurses'
+      fullPath: '/state/$state/nurses'
+      preLoaderRoute: typeof StateStateNursesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/state/$state/managers': {
@@ -71,6 +88,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   StateStateManagersRoute: StateStateManagersRoute,
+  StateStateNursesRoute: StateStateNursesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
