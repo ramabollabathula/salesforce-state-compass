@@ -56,17 +56,28 @@ function CardHeader({ title, subtitle, action }: { title: string; subtitle?: str
   );
 }
 
+type KpiTo = "managers" | "nurses" | "pipeline" | "contacted" | "conversion" | "campaigns" | "treatment";
+const KPI_PATH: Record<KpiTo, string> = {
+  managers: "/state/$state/managers",
+  nurses: "/state/$state/nurses",
+  pipeline: "/state/$state/pipeline",
+  contacted: "/state/$state/contacted",
+  conversion: "/state/$state/conversion",
+  campaigns: "/state/$state/campaigns",
+  treatment: "/state/$state/treatment",
+};
+
 function Kpi({
   icon: Icon, label, value, accent, to, stateSlug,
 }: {
   icon: React.ElementType; label: string; value: string | number; accent?: string;
-  to: "managers" | "nurses" | "pipeline" | "contacted" | "conversion" | "campaigns" | "treatment";
-  stateSlug: string;
+  to: KpiTo; stateSlug: string;
 }) {
   return (
     <Link
-      to="/state/$state/$"
-      params={{ state: stateSlug, _splat: to }}
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      to={KPI_PATH[to] as any}
+      params={{ state: stateSlug }}
       className="block focus:outline-none focus:ring-2 focus:ring-ring rounded-lg"
     >
       <Card className="p-4 transition hover:shadow-md hover:border-primary/40 cursor-pointer">
