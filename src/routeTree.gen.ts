@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as StateStatePipelineRouteImport } from './routes/state.$state.pipeline'
 import { Route as StateStateNursesRouteImport } from './routes/state.$state.nurses'
 import { Route as StateStateManagersRouteImport } from './routes/state.$state.managers'
+import { Route as StateStateConversionRouteImport } from './routes/state.$state.conversion'
 import { Route as StateStateContactedRouteImport } from './routes/state.$state.contacted'
 
 const IndexRoute = IndexRouteImport.update({
@@ -35,6 +36,11 @@ const StateStateManagersRoute = StateStateManagersRouteImport.update({
   path: '/state/$state/managers',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StateStateConversionRoute = StateStateConversionRouteImport.update({
+  id: '/state/$state/conversion',
+  path: '/state/$state/conversion',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const StateStateContactedRoute = StateStateContactedRouteImport.update({
   id: '/state/$state/contacted',
   path: '/state/$state/contacted',
@@ -44,6 +50,7 @@ const StateStateContactedRoute = StateStateContactedRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/state/$state/contacted': typeof StateStateContactedRoute
+  '/state/$state/conversion': typeof StateStateConversionRoute
   '/state/$state/managers': typeof StateStateManagersRoute
   '/state/$state/nurses': typeof StateStateNursesRoute
   '/state/$state/pipeline': typeof StateStatePipelineRoute
@@ -51,6 +58,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/state/$state/contacted': typeof StateStateContactedRoute
+  '/state/$state/conversion': typeof StateStateConversionRoute
   '/state/$state/managers': typeof StateStateManagersRoute
   '/state/$state/nurses': typeof StateStateNursesRoute
   '/state/$state/pipeline': typeof StateStatePipelineRoute
@@ -59,6 +67,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/state/$state/contacted': typeof StateStateContactedRoute
+  '/state/$state/conversion': typeof StateStateConversionRoute
   '/state/$state/managers': typeof StateStateManagersRoute
   '/state/$state/nurses': typeof StateStateNursesRoute
   '/state/$state/pipeline': typeof StateStatePipelineRoute
@@ -68,6 +77,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/state/$state/contacted'
+    | '/state/$state/conversion'
     | '/state/$state/managers'
     | '/state/$state/nurses'
     | '/state/$state/pipeline'
@@ -75,6 +85,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/state/$state/contacted'
+    | '/state/$state/conversion'
     | '/state/$state/managers'
     | '/state/$state/nurses'
     | '/state/$state/pipeline'
@@ -82,6 +93,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/state/$state/contacted'
+    | '/state/$state/conversion'
     | '/state/$state/managers'
     | '/state/$state/nurses'
     | '/state/$state/pipeline'
@@ -90,6 +102,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   StateStateContactedRoute: typeof StateStateContactedRoute
+  StateStateConversionRoute: typeof StateStateConversionRoute
   StateStateManagersRoute: typeof StateStateManagersRoute
   StateStateNursesRoute: typeof StateStateNursesRoute
   StateStatePipelineRoute: typeof StateStatePipelineRoute
@@ -125,6 +138,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StateStateManagersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/state/$state/conversion': {
+      id: '/state/$state/conversion'
+      path: '/state/$state/conversion'
+      fullPath: '/state/$state/conversion'
+      preLoaderRoute: typeof StateStateConversionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/state/$state/contacted': {
       id: '/state/$state/contacted'
       path: '/state/$state/contacted'
@@ -138,6 +158,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   StateStateContactedRoute: StateStateContactedRoute,
+  StateStateConversionRoute: StateStateConversionRoute,
   StateStateManagersRoute: StateStateManagersRoute,
   StateStateNursesRoute: StateStateNursesRoute,
   StateStatePipelineRoute: StateStatePipelineRoute,
