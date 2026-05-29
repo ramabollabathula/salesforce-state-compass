@@ -15,6 +15,7 @@ import { Route as StateStateNursesRouteImport } from './routes/state.$state.nurs
 import { Route as StateStateManagersRouteImport } from './routes/state.$state.managers'
 import { Route as StateStateConversionRouteImport } from './routes/state.$state.conversion'
 import { Route as StateStateContactedRouteImport } from './routes/state.$state.contacted'
+import { Route as StateStateCampaignsRouteImport } from './routes/state.$state.campaigns'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -46,9 +47,15 @@ const StateStateContactedRoute = StateStateContactedRouteImport.update({
   path: '/state/$state/contacted',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StateStateCampaignsRoute = StateStateCampaignsRouteImport.update({
+  id: '/state/$state/campaigns',
+  path: '/state/$state/campaigns',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/state/$state/campaigns': typeof StateStateCampaignsRoute
   '/state/$state/contacted': typeof StateStateContactedRoute
   '/state/$state/conversion': typeof StateStateConversionRoute
   '/state/$state/managers': typeof StateStateManagersRoute
@@ -57,6 +64,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/state/$state/campaigns': typeof StateStateCampaignsRoute
   '/state/$state/contacted': typeof StateStateContactedRoute
   '/state/$state/conversion': typeof StateStateConversionRoute
   '/state/$state/managers': typeof StateStateManagersRoute
@@ -66,6 +74,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/state/$state/campaigns': typeof StateStateCampaignsRoute
   '/state/$state/contacted': typeof StateStateContactedRoute
   '/state/$state/conversion': typeof StateStateConversionRoute
   '/state/$state/managers': typeof StateStateManagersRoute
@@ -76,6 +85,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/state/$state/campaigns'
     | '/state/$state/contacted'
     | '/state/$state/conversion'
     | '/state/$state/managers'
@@ -84,6 +94,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/state/$state/campaigns'
     | '/state/$state/contacted'
     | '/state/$state/conversion'
     | '/state/$state/managers'
@@ -92,6 +103,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/state/$state/campaigns'
     | '/state/$state/contacted'
     | '/state/$state/conversion'
     | '/state/$state/managers'
@@ -101,6 +113,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  StateStateCampaignsRoute: typeof StateStateCampaignsRoute
   StateStateContactedRoute: typeof StateStateContactedRoute
   StateStateConversionRoute: typeof StateStateConversionRoute
   StateStateManagersRoute: typeof StateStateManagersRoute
@@ -152,11 +165,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StateStateContactedRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/state/$state/campaigns': {
+      id: '/state/$state/campaigns'
+      path: '/state/$state/campaigns'
+      fullPath: '/state/$state/campaigns'
+      preLoaderRoute: typeof StateStateCampaignsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  StateStateCampaignsRoute: StateStateCampaignsRoute,
   StateStateContactedRoute: StateStateContactedRoute,
   StateStateConversionRoute: StateStateConversionRoute,
   StateStateManagersRoute: StateStateManagersRoute,
