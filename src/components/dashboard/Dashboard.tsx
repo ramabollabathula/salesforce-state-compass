@@ -77,7 +77,8 @@ function Kpi({
     <Link
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       to={KPI_PATH[to] as any}
-      params={{ state: stateSlug }}
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      params={{ state: stateSlug } as any}
       className="block focus:outline-none focus:ring-2 focus:ring-ring rounded-lg"
     >
       <Card className="p-4 transition hover:shadow-md hover:border-primary/40 cursor-pointer">
