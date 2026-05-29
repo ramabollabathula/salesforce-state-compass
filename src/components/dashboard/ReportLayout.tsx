@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Cloud, ChevronRight, Download, FileSpreadsheet, FileText, Printer, Search, Filter } from "lucide-react";
-import { ReactNode } from "react";
+import { ReactNode, useState } from "react";
 import { STATES } from "./mockData";
 
 export function StatusBadge({ status }: { status: string }) {
@@ -180,7 +180,6 @@ export function DataTable<T extends Record<string, unknown>>({
   return <PaginatedTable columns={columns} rows={rows} pageSize={pageSize} />;
 }
 
-import { useState } from "react";
 function PaginatedTable<T extends Record<string, unknown>>({
   columns, rows, pageSize,
 }: {
