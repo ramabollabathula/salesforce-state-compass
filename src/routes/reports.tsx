@@ -1,39 +1,62 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, Cloud, Download } from "lucide-react";
 import {
-  STATES, kpiByState, campaigns, leadSources, funnel,
-  diseases, nurses, topCities, onTreatment,
-} from "@/components/dashboard/mockData";
+  ArrowLeft, Cloud, Download,
+  UserCog, Stethoscope, Users, PhoneCall, TrendingUp, Megaphone, Activity,
+} from "lucide-react";
+import { STATES, kpiByState } from "@/components/dashboard/mockData";
 
 export const Route = createFileRoute("/reports")({
   component: ReportsPage,
   head: () => ({
     meta: [
       { title: "Reports — State Manager Dashboard" },
-      { name: "description", content: "Consolidated reports for campaigns, nurses, diseases, and patient pipeline across all states." },
+      { name: "description", content: "KPI reports for managers, nurses, pipeline, outreach, conversion, campaigns, and treatment across all Indian states." },
     ],
   }),
 });
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+function Card({ children }: { children: React.ReactNode }) {
   return (
-    <section className="rounded-lg border border-border bg-card shadow-sm">
-      <div className="border-b border-border px-5 py-3">
-        <h2 className="text-sm font-semibold text-foreground">{title}</h2>
-      </div>
-      <div className="overflow-x-auto">{children}</div>
-    </section>
+    <div className="rounded-lg border border-border bg-card shadow-sm p-5">
+      {children}
+    </div>
   );
 }
 
-function Th({ children, right }: { children: React.ReactNode; right?: boolean }) {
+function Kpi({ icon: Icon, label, value, accent }: { icon: React.ElementType; label: string; value: string | number; accent?: string }) {
   return (
-    <th className={`px-4 py-2 font-medium ${right ? "text-right" : "text-left"}`}>{children}</th>
+    <Card>
+      <div className="flex items-center justify-between">
+        <span className="text-xs uppercase tracking-wide text-muted-foreground">{label}</span>
+        <span className={`flex size-8 items-center justify-center rounded-md ${accent ?? "bg-primary/10 text-primary"}`}>
+          <Icon className="size-4" />
+        </span>
+      </div>
+      <div className="mt-3 text-2xl font-semibold text-foreground tabular-nums">{value}</div>
+    </Card>
   );
 }
 
 function ReportsPage() {
   const fmt = (n: number) => n.toLocaleString("en-IN");
+
+  const totals = STATES.reduce(
+    (acc, s) => {
+      const k = kpiByState[s];
+      acc.managers += k.managers;
+      acc.nurses += k.nurses;
+      acc.pipeline += k.pipeline;
+      acc.contactedToday += k.contactedToday;
+      acc.campaigns += k.campaigns;
+      acc.onTreatment += k.onTreatment;
+      return acc;
+    },
+    { managers: 0, nurses: 0, pipeline: 0, contactedToday: 0, campaigns: 0, onTreatment: 0 }
+  );
+
+  const avgConversion = (
+    STATES.reduce((sum, s) => sum + parseFloat(kpiByState[s].conversion), 0) / STATES.length
+  ).toFixed(1) + "%";
 
   return (
     <div className="min-h-screen bg-background">
@@ -59,7 +82,7 @@ function ReportsPage() {
           <div>
             <div className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Reports</div>
             <h1 className="mt-1 text-2xl font-semibold tracking-tight text-foreground">
-              Consolidated Reports <span className="text-muted-foreground font-normal">— All Indian States</span>
+              KPI Summary Report <span className="text-muted-foreground font-normal">— All Indian States</span>
             </h1>
           </div>
           <button
@@ -71,19 +94,32 @@ function ReportsPage() {
           </button>
         </div>
 
-        <div className="grid grid-cols-1 gap-4">
-          <Section title="State-wise KPI Summary">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-7">
+          <Kpi icon={UserCog}   label="Managers"        value={totals.managers} />
+          <Kpi icon={Stethoscope} label="Nurses"        value={totals.nurses} />
+          <Kpi icon={Users}     label="Pipeline"        value={fmt(totals.pipeline)} />
+          <Kpi icon={PhoneCall} label="Contacted Today" value={totals.contactedToday} />
+          <Kpi icon={TrendingUp} label="Conversion"     value={avgConversion} accent="bg-emerald-100 text-emerald-700" />
+          <Kpi icon={Megaphone} label="Active Campaigns" value={totals.campaigns} />
+          <Kpi icon={Activity}  label="On Treatment"    value={totals.onTreatment} accent="bg-sky-100 text-sky-700" />
+        </div>
+
+        <div className="mt-6 rounded-lg border border-border bg-card shadow-sm">
+          <div className="border-b border-border px-5 py-3">
+            <h2 className="text-sm font-semibold text-foreground">State-wise KPI Breakdown</h2>
+          </div>
+          <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead className="bg-secondary/60 text-xs uppercase tracking-wide text-muted-foreground">
                 <tr>
-                  <Th>State</Th>
-                  <Th right>Managers</Th>
-                  <Th right>Nurses</Th>
-                  <Th right>Pipeline</Th>
-                  <Th right>Contacted Today</Th>
-                  <Th right>Conversion</Th>
-                  <Th right>Campaigns</Th>
-                  <Th right>On Treatment</Th>
+                  <th className="px-4 py-2 text-left font-medium">State</th>
+                  <th className="px-4 py-2 text-right font-medium">Managers</th>
+                  <th className="px-4 py-2 text-right font-medium">Nurses</th>
+                  <th className="px-4 py-2 text-right font-medium">Pipeline</th>
+                  <th className="px-4 py-2 text-right font-medium">Contacted Today</th>
+                  <th className="px-4 py-2 text-right font-medium">Conversion</th>
+                  <th className="px-4 py-2 text-right font-medium">Campaigns</th>
+                  <th className="px-4 py-2 text-right font-medium">On Treatment</th>
                 </tr>
               </thead>
               <tbody>
@@ -104,149 +140,6 @@ function ReportsPage() {
                 })}
               </tbody>
             </table>
-          </Section>
-
-          <Section title="Campaign Performance Report">
-            <table className="w-full text-sm">
-              <thead className="bg-secondary/60 text-xs uppercase tracking-wide text-muted-foreground">
-                <tr>
-                  <Th>Campaign</Th><Th>Platform</Th><Th right>Reach</Th><Th right>Leads</Th>
-                  <Th right>Cost</Th><Th right>CPL</Th><Th right>Conv.</Th><Th>Status</Th>
-                </tr>
-              </thead>
-              <tbody>
-                {campaigns.map((c) => (
-                  <tr key={c.name} className="border-t border-border hover:bg-secondary/40">
-                    <td className="px-4 py-2.5 font-medium">{c.name}</td>
-                    <td className="px-4 py-2.5 text-muted-foreground">{c.platform}</td>
-                    <td className="px-4 py-2.5 text-right tabular-nums">{fmt(c.reach)}</td>
-                    <td className="px-4 py-2.5 text-right tabular-nums">{fmt(c.leads)}</td>
-                    <td className="px-4 py-2.5 text-right tabular-nums">₹{fmt(c.cost)}</td>
-                    <td className="px-4 py-2.5 text-right tabular-nums">₹{c.cpl.toFixed(2)}</td>
-                    <td className="px-4 py-2.5 text-right tabular-nums">{c.conv}</td>
-                    <td className="px-4 py-2.5">{c.status}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </Section>
-
-          <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
-            <Section title="Lead Source Breakdown">
-              <table className="w-full text-sm">
-                <thead className="bg-secondary/60 text-xs uppercase tracking-wide text-muted-foreground">
-                  <tr><Th>Source</Th><Th right>Share</Th></tr>
-                </thead>
-                <tbody>
-                  {leadSources.map((l) => (
-                    <tr key={l.name} className="border-t border-border">
-                      <td className="px-4 py-2.5 font-medium">{l.name}</td>
-                      <td className="px-4 py-2.5 text-right tabular-nums">{l.value}%</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </Section>
-
-            <Section title="Patient Conversion Funnel">
-              <table className="w-full text-sm">
-                <thead className="bg-secondary/60 text-xs uppercase tracking-wide text-muted-foreground">
-                  <tr><Th>Stage</Th><Th right>Patients</Th><Th right>Drop-off</Th></tr>
-                </thead>
-                <tbody>
-                  {funnel.map((s, i) => {
-                    const prev = i === 0 ? null : funnel[i - 1].value;
-                    const drop = prev ? (((prev - s.value) / prev) * 100).toFixed(1) + "%" : "—";
-                    return (
-                      <tr key={s.stage} className="border-t border-border">
-                        <td className="px-4 py-2.5 font-medium">{s.stage}</td>
-                        <td className="px-4 py-2.5 text-right tabular-nums">{fmt(s.value)}</td>
-                        <td className="px-4 py-2.5 text-right tabular-nums text-rose-600">{drop}</td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </Section>
-          </div>
-
-          <Section title="Therapeutic Area Breakdown">
-            <table className="w-full text-sm">
-              <thead className="bg-secondary/60 text-xs uppercase tracking-wide text-muted-foreground">
-                <tr>
-                  <Th>Disease</Th><Th right>Patients</Th><Th>Severity</Th><Th right>Conv.</Th><Th right>Sites</Th>
-                </tr>
-              </thead>
-              <tbody>
-                {diseases.map((d) => (
-                  <tr key={d.disease} className="border-t border-border">
-                    <td className="px-4 py-2.5 font-medium">{d.disease}</td>
-                    <td className="px-4 py-2.5 text-right tabular-nums">{fmt(d.patients)}</td>
-                    <td className="px-4 py-2.5">{d.severity}</td>
-                    <td className="px-4 py-2.5 text-right tabular-nums">{d.conversion}</td>
-                    <td className="px-4 py-2.5 text-right tabular-nums">{d.sites}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </Section>
-
-          <Section title="Nurse Performance Report">
-            <table className="w-full text-sm">
-              <thead className="bg-secondary/60 text-xs uppercase tracking-wide text-muted-foreground">
-                <tr>
-                  <Th>Nurse</Th><Th right>Assigned</Th><Th right>Contacted Today</Th><Th right>Conv.</Th><Th>Status</Th>
-                </tr>
-              </thead>
-              <tbody>
-                {nurses.map((n) => (
-                  <tr key={n.name} className="border-t border-border">
-                    <td className="px-4 py-2.5 font-medium">{n.name}</td>
-                    <td className="px-4 py-2.5 text-right tabular-nums">{n.assigned}</td>
-                    <td className="px-4 py-2.5 text-right tabular-nums">{n.today}</td>
-                    <td className="px-4 py-2.5 text-right tabular-nums">{n.conv}</td>
-                    <td className="px-4 py-2.5">{n.status}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </Section>
-
-          <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
-            <Section title="Top Cities by Patient Volume">
-              <table className="w-full text-sm">
-                <thead className="bg-secondary/60 text-xs uppercase tracking-wide text-muted-foreground">
-                  <tr><Th>City</Th><Th right>Patients</Th></tr>
-                </thead>
-                <tbody>
-                  {topCities.map((c) => (
-                    <tr key={c.city} className="border-t border-border">
-                      <td className="px-4 py-2.5 font-medium">{c.city}</td>
-                      <td className="px-4 py-2.5 text-right tabular-nums">{fmt(c.patients)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </Section>
-
-            <Section title="Currently on Treatment">
-              <table className="w-full text-sm">
-                <thead className="bg-secondary/60 text-xs uppercase tracking-wide text-muted-foreground">
-                  <tr><Th>Disease</Th><Th right>Patients</Th><Th right>30-day Trend</Th></tr>
-                </thead>
-                <tbody>
-                  {onTreatment.map((t) => (
-                    <tr key={t.disease} className="border-t border-border">
-                      <td className="px-4 py-2.5 font-medium">{t.disease}</td>
-                      <td className="px-4 py-2.5 text-right tabular-nums">{t.patients}</td>
-                      <td className={`px-4 py-2.5 text-right tabular-nums ${t.trend === "up" ? "text-emerald-600" : "text-rose-600"}`}>
-                        {t.change}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </Section>
           </div>
         </div>
       </div>
