@@ -1,5 +1,4 @@
 import { useMemo, useState } from "react";
-import { Link } from "@tanstack/react-router";
 import {
   PieChart, Pie, Cell, Tooltip, ResponsiveContainer, Legend,
   BarChart, Bar, XAxis, YAxis, CartesianGrid,
@@ -12,7 +11,6 @@ import {
   STATES, kpiByState, campaigns, leadSources, funnel, dailyContact,
   diseases, nurses, topCities, onTreatment,
 } from "./mockData";
-import { slugify } from "./reportData";
 
 const PIE_COLORS = ["#1e6ad6", "#2c8df0", "#5cb1ff", "#9bd0ff", "#cfe6ff"];
 
@@ -56,48 +54,23 @@ function CardHeader({ title, subtitle, action }: { title: string; subtitle?: str
   );
 }
 
-type KpiTo = "managers" | "nurses" | "pipeline" | "contacted" | "conversion" | "campaigns" | "treatment";
-const KPI_PATH: Record<KpiTo, string> = {
-  managers: "/state/$state/managers",
-  nurses: "/state/$state/nurses",
-  pipeline: "/state/$state/pipeline",
-  contacted: "/state/$state/contacted",
-  conversion: "/state/$state/conversion",
-  campaigns: "/state/$state/campaigns",
-  treatment: "/state/$state/treatment",
-};
-
-function Kpi({
-  icon: Icon, label, value, accent, to, stateSlug,
-}: {
-  icon: React.ElementType; label: string; value: string | number; accent?: string;
-  to: KpiTo; stateSlug: string;
-}) {
+function Kpi({ icon: Icon, label, value, accent }: { icon: React.ElementType; label: string; value: string | number; accent?: string }) {
   return (
-    <Link
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      to={KPI_PATH[to] as any}
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      params={{ state: stateSlug } as any}
-      className="block focus:outline-none focus:ring-2 focus:ring-ring rounded-lg"
-    >
-      <Card className="p-4 transition hover:shadow-md hover:border-primary/40 cursor-pointer">
-        <div className="flex items-center justify-between">
-          <span className="text-xs uppercase tracking-wide text-muted-foreground">{label}</span>
-          <span className={`flex size-8 items-center justify-center rounded-md ${accent ?? "bg-primary/10 text-primary"}`}>
-            <Icon className="size-4" />
-          </span>
-        </div>
-        <div className="mt-3 text-2xl font-semibold text-foreground tabular-nums">{value}</div>
-      </Card>
-    </Link>
+    <Card className="p-4">
+      <div className="flex items-center justify-between">
+        <span className="text-xs uppercase tracking-wide text-muted-foreground">{label}</span>
+        <span className={`flex size-8 items-center justify-center rounded-md ${accent ?? "bg-primary/10 text-primary"}`}>
+          <Icon className="size-4" />
+        </span>
+      </div>
+      <div className="mt-3 text-2xl font-semibold text-foreground tabular-nums">{value}</div>
+    </Card>
   );
 }
 
 export function Dashboard() {
   const [state, setState] = useState<string>("California");
   const k = kpiByState[state];
-  const stateSlug = slugify(state);
 
   const fmt = (n: number) => n.toLocaleString();
   const maxFunnel = funnel[0].value;
@@ -155,13 +128,13 @@ export function Dashboard() {
 
         {/* KPI Strip */}
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-7">
-          <Kpi stateSlug={stateSlug} to="managers"  icon={UserCog}    label="Managers"         value={k.managers} />
-          <Kpi stateSlug={stateSlug} to="nurses"    icon={Stethoscope} label="Nurses"          value={k.nurses} />
-          <Kpi stateSlug={stateSlug} to="pipeline"  icon={Users}      label="Pipeline"         value={fmt(k.pipeline)} />
-          <Kpi stateSlug={stateSlug} to="contacted" icon={PhoneCall}  label="Contacted Today"  value={k.contactedToday} />
-          <Kpi stateSlug={stateSlug} to="conversion" icon={TrendingUp} label="Conversion"      value={k.conversion} accent="bg-emerald-100 text-emerald-700" />
-          <Kpi stateSlug={stateSlug} to="campaigns" icon={Megaphone}  label="Active Campaigns" value={k.campaigns} />
-          <Kpi stateSlug={stateSlug} to="treatment" icon={Activity}   label="On Treatment"     value={k.onTreatment} accent="bg-sky-100 text-sky-700" />
+          <Kpi icon={UserCog}   label="Managers"        value={k.managers} />
+          <Kpi icon={Stethoscope} label="Nurses"        value={k.nurses} />
+          <Kpi icon={Users}     label="Pipeline"        value={fmt(k.pipeline)} />
+          <Kpi icon={PhoneCall} label="Contacted Today" value={k.contactedToday} />
+          <Kpi icon={TrendingUp} label="Conversion"     value={k.conversion} accent="bg-emerald-100 text-emerald-700" />
+          <Kpi icon={Megaphone} label="Active Campaigns" value={k.campaigns} />
+          <Kpi icon={Activity}  label="On Treatment"    value={k.onTreatment} accent="bg-sky-100 text-sky-700" />
         </div>
 
         {/* TOP ROW */}
