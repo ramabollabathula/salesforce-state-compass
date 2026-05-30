@@ -1,5 +1,5 @@
 export const STATES = [
-  "California", "Texas", "New York", "Florida", "Illinois", "Pennsylvania", "Ohio", "Georgia",
+  "Maharashtra", "Karnataka", "Tamil Nadu", "Delhi", "Gujarat", "West Bengal", "Uttar Pradesh", "Telangana",
 ] as const;
 export type StateName = (typeof STATES)[number];
 
@@ -7,14 +7,14 @@ export const kpiByState: Record<string, {
   managers: number; nurses: number; pipeline: number; contactedToday: number;
   conversion: string; campaigns: number; onTreatment: number;
 }> = {
-  California:   { managers: 12, nurses: 84, pipeline: 14230, contactedToday: 412, conversion: "8.2%", campaigns: 18, onTreatment: 642 },
-  Texas:        { managers: 10, nurses: 71, pipeline: 11890, contactedToday: 365, conversion: "7.6%", campaigns: 15, onTreatment: 514 },
-  "New York":   { managers: 9,  nurses: 63, pipeline: 9870,  contactedToday: 298, conversion: "9.1%", campaigns: 14, onTreatment: 488 },
-  Florida:      { managers: 8,  nurses: 55, pipeline: 8210,  contactedToday: 256, conversion: "6.9%", campaigns: 12, onTreatment: 401 },
-  Illinois:     { managers: 6,  nurses: 41, pipeline: 5320,  contactedToday: 174, conversion: "7.2%", campaigns: 9,  onTreatment: 287 },
-  Pennsylvania: { managers: 7,  nurses: 48, pipeline: 6110,  contactedToday: 188, conversion: "7.8%", campaigns: 10, onTreatment: 312 },
-  Ohio:         { managers: 5,  nurses: 36, pipeline: 4480,  contactedToday: 142, conversion: "6.5%", campaigns: 8,  onTreatment: 231 },
-  Georgia:      { managers: 6,  nurses: 39, pipeline: 4920,  contactedToday: 158, conversion: "7.0%", campaigns: 9,  onTreatment: 254 },
+  Maharashtra:      { managers: 12, nurses: 84, pipeline: 14230, contactedToday: 412, conversion: "8.2%", campaigns: 18, onTreatment: 642 },
+  Karnataka:        { managers: 10, nurses: 71, pipeline: 11890, contactedToday: 365, conversion: "7.6%", campaigns: 15, onTreatment: 514 },
+  "Tamil Nadu":     { managers: 9,  nurses: 63, pipeline: 9870,  contactedToday: 298, conversion: "9.1%", campaigns: 14, onTreatment: 488 },
+  Delhi:            { managers: 8,  nurses: 55, pipeline: 8210,  contactedToday: 256, conversion: "6.9%", campaigns: 12, onTreatment: 401 },
+  Gujarat:          { managers: 6,  nurses: 41, pipeline: 5320,  contactedToday: 174, conversion: "7.2%", campaigns: 9,  onTreatment: 287 },
+  "West Bengal":    { managers: 7,  nurses: 48, pipeline: 6110,  contactedToday: 188, conversion: "7.8%", campaigns: 10, onTreatment: 312 },
+  "Uttar Pradesh":  { managers: 5,  nurses: 36, pipeline: 4480,  contactedToday: 142, conversion: "6.5%", campaigns: 8,  onTreatment: 231 },
+  Telangana:        { managers: 6,  nurses: 39, pipeline: 4920,  contactedToday: 158, conversion: "7.0%", campaigns: 9,  onTreatment: 254 },
 };
 
 export const campaigns = [
@@ -73,13 +73,13 @@ export const nurses = [
 ];
 
 export const topCities = [
-  { city: "Los Angeles", patients: 2840 },
-  { city: "San Diego",   patients: 1920 },
-  { city: "San Francisco", patients: 1680 },
-  { city: "Sacramento",  patients: 1240 },
-  { city: "Fresno",      patients: 980 },
-  { city: "San Jose",    patients: 870 },
-  { city: "Oakland",     patients: 720 },
+  { city: "Mumbai",     patients: 2840 },
+  { city: "Pune",       patients: 1920 },
+  { city: "Nagpur",     patients: 1680 },
+  { city: "Nashik",     patients: 1240 },
+  { city: "Thane",      patients: 980 },
+  { city: "Aurangabad", patients: 870 },
+  { city: "Solapur",    patients: 720 },
 ];
 
 export const onTreatment = [
