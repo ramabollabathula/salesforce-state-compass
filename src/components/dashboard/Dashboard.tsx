@@ -5,8 +5,9 @@ import {
 } from "recharts";
 import {
   Users, UserCog, Activity, PhoneCall, TrendingUp, Megaphone, Stethoscope,
-  ArrowUpRight, ArrowDownRight, Cloud, ChevronDown,
+  ArrowUpRight, ArrowDownRight, Cloud, ChevronDown, FileBarChart2,
 } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 import {
   STATES, kpiByState, campaigns, leadSources, funnel, dailyContact,
   diseases, nurses, topCities, onTreatment,
@@ -69,7 +70,7 @@ function Kpi({ icon: Icon, label, value, accent }: { icon: React.ElementType; la
 }
 
 export function Dashboard() {
-  const [state, setState] = useState<string>("California");
+  const [state, setState] = useState<string>("Maharashtra");
   const k = kpiByState[state];
 
   const fmt = (n: number) => n.toLocaleString();
@@ -96,6 +97,13 @@ export function Dashboard() {
             <span className="ml-3 text-xs text-white/70">Clinical Outreach</span>
           </div>
           <div className="flex items-center gap-3 text-xs text-white/80">
+            <Link
+              to="/reports"
+              className="inline-flex items-center gap-1.5 rounded-md bg-white/15 px-3 py-1.5 text-xs font-medium text-white ring-1 ring-white/25 transition-colors hover:bg-white/25"
+            >
+              <FileBarChart2 className="size-3.5" />
+              Reports
+            </Link>
             <span>State Manager</span>
             <div className="size-7 rounded-full bg-white/20 ring-1 ring-white/30" />
           </div>
@@ -162,8 +170,8 @@ export function Dashboard() {
                       <td className="px-4 py-2.5 text-muted-foreground">{c.platform}</td>
                       <td className="px-4 py-2.5 text-right tabular-nums">{fmt(c.reach)}</td>
                       <td className="px-4 py-2.5 text-right tabular-nums">{fmt(c.leads)}</td>
-                      <td className="px-4 py-2.5 text-right tabular-nums">${fmt(c.cost)}</td>
-                      <td className="px-4 py-2.5 text-right tabular-nums">${c.cpl.toFixed(2)}</td>
+                      <td className="px-4 py-2.5 text-right tabular-nums">₹{fmt(c.cost)}</td>
+                      <td className="px-4 py-2.5 text-right tabular-nums">₹{c.cpl.toFixed(2)}</td>
                       <td className="px-4 py-2.5 text-right tabular-nums">{c.conv}</td>
                       <td className="px-4 py-2.5"><StatusBadge status={c.status} /></td>
                     </tr>
